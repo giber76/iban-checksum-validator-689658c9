@@ -196,4 +196,7 @@ while (i < n) {
   emit(cc0, cc1, !bad && len >= 15 && (acc * 27 + head) % 97 === 1);
 }
 
-writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out.subarray(0, op));
+// The input is <id>.in and the answer is <id>.out; keep the whole
+// name if it ever arrives without that suffix instead of truncating it.
+const outName = name.endsWith('.in') ? name.slice(0, -3) + '.out' : name + '.out';
+writeFileSync(outDir + '/' + outName, out.subarray(0, op));
